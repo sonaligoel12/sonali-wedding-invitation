@@ -1,0 +1,1545 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wedding Invitation</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+<style>
+/*
+  Put images in a folder named "images" next to this file:
+    images/g-envelope-bg.png | images/ganesh-idol.png | images/maroonenvelop.png | images/ASlogo.png
+  Missing images fall back to CSS/SVG automatically.
+*/
+*{box-sizing:border-box;margin:0}
+body{font-family:'Cormorant Garamond',serif;background:#fbf7f0}
+.hidden{display:none!important}
+
+/* ---------- INTRO ---------- */
+.stage{position:relative;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:24px;overflow:hidden;
+  background:radial-gradient(circle at 15% 10%,#f9d9e0 0,transparent 25%),radial-gradient(circle at 90% 85%,#f6e2c8 0,transparent 30%),#fbf7f0;
+  transition:opacity .8s}
+.stage.gone{opacity:0;pointer-events:none}
+.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.ganesh{position:relative;width:96px;height:96px;object-fit:contain;filter:drop-shadow(0 4px 6px #0004);animation:glow 3s ease-in-out infinite}
+@keyframes glow{50%{transform:scale(1.05)}}
+
+.env{position:relative;border:0;padding:0;background:none;cursor:pointer;width:min(340px,80vw);aspect-ratio:1/1;transition:transform .9s cubic-bezier(.22,1,.36,1),opacity .9s}
+.env:hover{transform:scale(1.03)}
+.env .paper{position:absolute;inset:0;border-radius:6px;background:linear-gradient(145deg,#7a1c2c,#5e1220);box-shadow:0 24px 40px #3a0a1466}
+.env svg.print{position:absolute;inset:0;width:100%;height:100%;opacity:.55}
+.env img.envimg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 22px 30px #3a0a1466)}
+/* real image loaded -> remove the fallback maroon box (this removes the extra maroon side strips) */
+.env.has-img .paper,.env.has-img .print{display:none}
+
+/* seal = the logo */
+.seal{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:26%;aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#fff,#f6ecd6);box-shadow:0 4px 12px #0007,0 0 0 5px #f1e3c6;display:grid;place-items:center;
+  transition:transform 1s cubic-bezier(.22,1,.36,1),opacity .8s}
+.seal span{font:400 34px 'Great Vibes',cursive;color:#b9852f}
+.seal img{position:absolute;width:78%;height:78%;object-fit:contain}
+/* pulsing rings so people know to click */
+.seal:before,.seal:after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid #f1e3c6;animation:ring 2s ease-out infinite}
+.seal:after{animation-delay:1s}
+@keyframes ring{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.9);opacity:0}}
+/* "Click here" label */
+.hint{position:absolute;left:50%;top:calc(50% + 17%);transform:translateX(-50%);white-space:nowrap;padding:6px 16px;border-radius:999px;
+  background:#fff8e8;color:#7a1426;font:600 12px 'Cinzel',serif;letter-spacing:.2em;box-shadow:0 6px 14px #0004;animation:bob 1.4s ease-in-out infinite;transition:opacity .4s}
+.hint:before{content:"▲";position:absolute;left:50%;top:-11px;transform:translateX(-50%);font-size:10px;color:#fff8e8;filter:drop-shadow(0 -1px 1px #0003)}
+@keyframes bob{50%{transform:translate(-50%,6px)}}
+
+/* opening animation */
+.env.opening .hint{opacity:0}
+.env.opening .seal{transform:translate(-50%,-50%) rotate(360deg) scale(1.6);opacity:0}
+.env.opening{transform:scale(1.35);opacity:0}
+
+.cap{position:relative;text-align:center;transition:opacity .5s}
+.cap h1{font:600 clamp(24px,6vw,34px) 'Cinzel',serif;letter-spacing:.15em;color:#7a1426}
+.cap p{margin-top:8px;font-weight:700;font-style:italic;font-size:18px;color:#3b2a2a}
+.stage.go .cap{opacity:0}
+
+.petals span,.burst span{position:absolute;pointer-events:none}
+.petals span{top:-10vh;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(40px,115vh) rotate(360deg)}}
+.burst span{left:50%;top:50%;font-size:24px;animation:pop 1.2s ease-out forwards}
+@keyframes pop{to{transform:translate(var(--x),var(--y)) rotate(360deg);opacity:0}}
+
+/* ---------- WELCOME PAGE (after click) ---------- */
+/* images/g-welcome-bg.png = paper + floral arch + gold bells (full-screen background) */
+#invite{position:relative;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:52px 20px 20px;text-align:center;color:#5c0f14;overflow:hidden;opacity:0;transition:opacity .5s;
+  background:#efe6d6 url("images/g-welcome-bg.png") center/cover no-repeat}
+#invite.show{opacity:1}
+#invite.nobg{background:radial-gradient(circle at 50% 40%,#fffaf1,#e9dcc6)}
+#invite.nobg:before{content:"";position:absolute;top:2vh;bottom:2vh;left:50%;width:min(540px,92vw);transform:translateX(-50%);border:6px double #d9b873;border-radius:200px 200px 12px 12px;background:#fffdf7;box-shadow:0 20px 50px #5c0f1433}
+.wrap{position:relative;z-index:1;width:100%;max-width:430px;display:flex;flex-direction:column;align-items:center}
+.wrap>*{opacity:0;transform:translateY(16px);animation:up .6s forwards}
+@keyframes up{to{opacity:1;transform:none}}
+.bells{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;padding:0 14px;pointer-events:none;z-index:2}
+.bells div{display:flex;gap:16px}
+.bell{transform-origin:top center;animation:swing 3.5s ease-in-out infinite;font-size:28px;filter:sepia(1) saturate(4) hue-rotate(-15deg)}
+.bell:before{content:"";display:block;width:2px;background:#b4530966;margin:0 auto;height:var(--h,50px)}
+@keyframes swing{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+.gimg{width:72px;height:72px;object-fit:contain;filter:drop-shadow(0 3px 5px #0003)}
+.pill{margin-top:6px;padding:5px 20px;border:1px solid #e0c48c;border-radius:999px;background:#fffaf0ee;font:700 11px 'Cinzel',serif;letter-spacing:.22em;color:#5c0f14}
+.verse{margin-top:14px;padding:14px 16px;border:1.5px solid #e0c48c;border-radius:16px;background:#fffaf0f2;box-shadow:0 8px 24px #5c0f1422}
+.verse .hi{font:700 15px/1.7 'Tiro Devanagari Hindi',serif}
+.verse small{display:block;margin-top:8px;font-style:italic;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:#a0364f}
+.inv{margin-top:18px;font-size:35px;color:#5c0f14cc;max-width:300px}
+.nm{font:400 clamp(66px,17vw,92px)/1 'Great Vibes',cursive;color:#b6203a;margin-top:4px}
+.par{font-size:11.5px;color:#4a2a2acc}.par em{display:block;font-size:10px;opacity:.7}
+.weds{font:400 28px 'Great Vibes',cursive;color:#7a1426;margin:4px 0}
+.shiva{position:relative;z-index:1;width:min(300px,64vw);margin-top:18px;filter:drop-shadow(0 8px 10px #0003);opacity:0;animation:up .7s .1s forwards}
+.mute{position:fixed;right:16px;bottom:16px;z-index:50;width:44px;height:44px;border-radius:50%;border:0;background:#3a1a22d0;color:#fdebd2;font-size:20px;cursor:pointer;box-shadow:0 6px 16px #0005}
+
+/* ---------- SAVE THE DATE (scroll down) ---------- */
+#save{position:relative;padding:80px 20px 90px;text-align:center;background:#faf6f0;border-top:1px solid #e8cfa8;border-bottom:1px solid #e8cfa844;overflow:hidden}
+#save .leaf{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.15;pointer-events:none}
+#save .in{position:relative;z-index:1;max-width:560px;margin:0 auto}
+#save h2{font:600 clamp(18px,4vw,24px) 'Cinzel',serif;letter-spacing:.2em;color:#7a1426}
+.divider{display:flex;align-items:center;justify-content:center;gap:12px;margin:14px 0;color:#c28b3a}
+.divider i{height:1px;width:64px;background:#e8cfa8}
+.scwrap{position:relative;width:min(420px,100%);margin:34px auto 0}
+.scratch{position:relative;height:128px;border:2px solid #e8cfa8;border-radius:18px;overflow:hidden;background:#fcf8f2;box-shadow:0 20px 50px -20px #5c0f1455;user-select:none}
+.scratch .under{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.scratch .under b{font:600 15px 'Cinzel',serif;letter-spacing:.35em;color:#7a1426b0;font-weight:600}
+.scratch .under strong{font:600 26px 'Cinzel',serif;color:#7a1426;margin-top:4px}
+.scratch canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none}
+.count{display:flex;justify-content:center;gap:10px;margin-top:0;height:0;opacity:0;transform:translateY(24px);overflow:hidden;transition:all 1s}
+.count.on{height:auto;opacity:1;transform:none;margin-top:34px}
+.count div{min-width:68px}
+.count b{display:grid;place-items:center;aspect-ratio:1;border-radius:16px;border:1px solid #e8cfa8;background:#fcf8f2;box-shadow:0 8px 30px -10px #5c0f1440;font:600 28px 'Cinzel',serif;color:#7a1426}
+.count span{display:block;margin-top:6px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#a0364f}
+@media(min-width:600px){.count div{min-width:90px}.count b{font-size:36px}}
+
+/* ---------- EVENTS SCHEDULE ---------- */
+#events{padding:84px 16px 96px;background:#fcf8f2;text-align:center}
+#events .t{font:700 clamp(28px,6vw,48px) 'Cinzel',serif;letter-spacing:.15em;color:#7a1426}
+#events .st{font:400 12px 'Cinzel',serif;letter-spacing:.25em;color:#7a1426bf;margin-top:4px}
+.cards{max-width:720px;margin:56px auto 0;display:grid;gap:56px}
+.ev{position:relative;isolation:isolate;overflow:hidden;border-radius:26px;border:1px solid #e8cfa8;min-height:500px;padding:24px 16px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 20px 60px -20px #5c0f1445;transition:box-shadow .5s}
+.ev:hover{box-shadow:0 25px 50px -12px #0004}
+/* fallback gradients (shown if the background image is missing) */
+.ev.haldi{background:linear-gradient(160deg,#fff3b0,#ffd54a 60%,#f5a623)}
+.ev.mehndi{background:linear-gradient(160deg,#e8f5e0,#9ed39a 60%,#3d8b5a)}
+.ev.sangeet{background:linear-gradient(160deg,#c9b6f0,#7c5cc4 60%,#2a1650)}
+.ev.wedding{background:linear-gradient(160deg,#ffe3e8,#d86a82 55%,#6b1424)}
+.ev>.bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.06);z-index:0;pointer-events:none}
+.fx{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+.glass{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;padding:22px 16px;border-radius:26px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  background:#ffffff66;border:1px solid #ffffff55;box-shadow:0 20px 50px -20px #5c0f1455}
+.glass.dk{background:#ffffff26;border-color:#ffffff26}
+.glass .logo{width:60px;height:60px;object-fit:contain;margin-bottom:6px;border-radius:50%}
+.glass .tag{font:italic 600 18px 'Cormorant Garamond',serif;letter-spacing:.05em}
+.glass h3{font:600 11px 'Cinzel',serif;letter-spacing:.2em;margin-top:8px;text-transform:uppercase}
+.glass .l{font-style:italic;font-size:20px;margin-top:4px}
+.glass hr{width:96px;border:0;height:1px;background:#e8cfa899;margin:16px 0}
+.glass h2{font:700 clamp(22px,5.5vw,30px) 'Cinzel',serif;letter-spacing:.15em}
+.glass .pill{margin-top:14px;padding:8px 22px;border-radius:999px;font:600 30px 'Cinzel',serif;letter-spacing:.05em;border:1px solid;box-shadow:0 6px 20px -8px #0003}
+.glass .dt{margin-top:8px;font:600 12px 'Cinzel',serif;letter-spacing:.12em;text-transform:uppercase}
+.times{width:100%;max-width:290px;margin-top:14px;padding:12px 22px;border-radius:16px;background:#fff8e8e6;border:1px solid #c28b3a;color:#5c0f14;text-align:left;font-size:20px;box-shadow:0 6px 18px -8px #5c0f1466}
+.times b{color:#7f1d1d}
+.times p{display:flex;justify-content:space-between;gap:16px;padding:3px 0}
+.couple{position:relative;z-index:2;width:min(240px,60vw);align-self:center;margin-top:28px;filter:drop-shadow(0 10px 14px #0004);transition:transform .5s}
+.ev:hover .couple{transform:scale(1.05)}
+/* effects */
+.tdot{position:absolute;width:10px;height:10px;border-radius:50%;background:#fbbf24;opacity:.6;animation:spark 3s ease-in-out infinite}
+@keyframes spark{0%,100%{transform:translateY(0) scale(1);opacity:0}50%{transform:translateY(-15px) scale(1.3);opacity:.95}}
+.vine{position:absolute;top:0;width:110px;height:110px;fill:none;stroke:#065f4633;stroke-width:1}
+.vine path{stroke-dasharray:1000;stroke-dashoffset:1000;animation:dash 5s linear forwards}
+@keyframes dash{to{stroke-dashoffset:0}}
+.lights{position:absolute;top:8px;left:0;right:0;display:flex;justify-content:space-around;padding:0 16px}
+.lights i{width:9px;height:9px;border-radius:50%;background:#fef9c3;animation:twinkle 2s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:.3;box-shadow:0 0 2px #fef08a66}50%{opacity:1;box-shadow:0 0 10px #fef08af2}}
+.note{position:absolute;bottom:25%;font-size:22px;color:#fde68a;opacity:0;animation:note 4s ease-in-out infinite}
+@keyframes note{0%{transform:translateY(20px) scale(.8);opacity:0}50%{opacity:.8}100%{transform:translateY(-80px) scale(1.1) rotate(15deg);opacity:0}}
+.cp{position:absolute;top:-30px;font-size:24px;opacity:.75;animation:cfall linear infinite}
+@keyframes cfall{to{transform:translate(30px,620px) rotate(360deg);opacity:0}}
+
+/* ---------- FLOWER SHOWER (all pages) ---------- */
+#shower{position:fixed;inset:0;z-index:30;pointer-events:none;overflow:hidden}
+#shower .f{position:absolute;top:-12vh;animation:shower linear infinite;will-change:transform}
+#shower img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 2px 4px #0003)}
+#shower .rp{display:block;width:100%;height:100%;border-radius:60% 40% 60% 40%/70% 60% 40% 30%;background:radial-gradient(circle at 30% 30%,#e0364a,#8f0f22);box-shadow:0 2px 4px #0003}
+@keyframes shower{0%{transform:translate(0,0) rotate(0);opacity:0}8%{opacity:.95}92%{opacity:.95}100%{transform:translate(60px,118vh) rotate(360deg);opacity:0}}
+#bfly{position:fixed;top:0;left:0;z-index:40;pointer-events:none;animation:fly 18s linear infinite}
+#bfly svg{animation:flap .25s ease-in-out infinite}
+@keyframes flap{50%{transform:scaleX(.55)}}
+@keyframes fly{0%{transform:translate(-10vw,60vh) rotate(-8deg)}20%{transform:translate(20vw,35vh) rotate(6deg)}40%{transform:translate(45vw,55vh) rotate(-4deg)}60%{transform:translate(65vw,25vh) rotate(8deg)}80%{transform:translate(85vw,45vh) rotate(-6deg)}100%{transform:translate(110vw,30vh)}}
+
+/* ---------- THANK YOU / VENUE / FOOTER ---------- */
+#thanks{position:relative;padding:96px 22px;text-align:center;background:#fcf8f2;border-top:1px solid #e8cfa84d}
+#thanks h2{font:400 clamp(40px,9vw,60px) 'Great Vibes',cursive;color:#7a1426}
+#thanks .msg{font-style:italic;font-size:clamp(18px,3.6vw,22px);max-width:560px;margin:0 auto;color:#4a2a2ae6;line-height:1.5}
+.cin{font-family:'Cinzel',serif}
+.small{font:400 12px 'Cinzel',serif;letter-spacing:.25em;color:#7a1426b3}
+.sc{font-family:'Great Vibes',cursive;color:#b6203a}
+#venue{position:relative;padding:84px 20px;text-align:center;background:#faf6f0;border-top:1px solid #e8cfa84d;overflow:hidden}
+#venue .leaf{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.08;pointer-events:none}
+#venue .in{position:relative;z-index:1;max-width:720px;margin:0 auto}
+#venue h2{font:400 clamp(44px,10vw,64px) 'Great Vibes',cursive;color:#7a1426;margin-top:6px}
+#venue .addr{font-size:18px;color:#4a2a2acc;max-width:560px;margin:0 auto}
+#venue .addr b{color:#7a1426}
+.map{margin:40px auto 0;max-width:672px;border-radius:26px;overflow:hidden;border:1px solid #e8cfa8;box-shadow:0 20px 60px -20px #5c0f1455}
+.map iframe{display:block;width:100%;height:340px;border:0}
+.btn{display:inline-flex;align-items:center;gap:10px;margin-top:32px;padding:14px 34px;border-radius:999px;color:#fff;text-decoration:none;font:600 12px 'Cinzel',serif;letter-spacing:.14em;background:linear-gradient(135deg,#d19a4a,#9a6a24);box-shadow:0 10px 30px -10px #9a6a24b3;transition:opacity .3s}
+.btn:hover{opacity:.9}
+#foot{position:relative;padding:72px 22px;text-align:center;color:#fff3dc;background:linear-gradient(180deg,#3a050b,#5c0f14);border-top:2px solid #e8cfa866}
+#foot .wl{font:400 12px 'Cinzel',serif;letter-spacing:.4em;color:#fde68a}
+#foot h3{font:400 clamp(48px,11vw,68px) 'Great Vibes',cursive;color:#fde68a;margin-top:10px}
+#foot .dv{display:flex;align-items:center;justify-content:center;gap:12px;margin:20px 0}
+#foot .dv i{height:1px;width:48px;background:#e8cfa84d}
+#foot .d{font-style:italic;font-size:20px;color:#fef3c7}
+#foot .h{margin-top:12px;font:400 12px 'Cinzel',serif;letter-spacing:.25em;color:#fef3c7}
+
+/* ---------- LOCATION LINKS, VENUES, RSVP ---------- */
+.where{display:inline-block;margin-top:12px;font:600 12px 'Cinzel',serif;letter-spacing:.1em;text-decoration:none;color:inherit;padding-bottom:2px;border-bottom:1px dashed currentColor}
+.where:hover{opacity:.75}
+.place{margin-top:52px}
+.place .lab{font:600 15px 'Cinzel',serif;letter-spacing:.25em;color:#a0364f}
+.place h3{font:400 clamp(36px,8vw,50px) 'Great Vibes',cursive;color:#7a1426;margin-top:4px}
+.place h4{font:100 clamp(30px,4vw,50px) 'Great Vibes',cursive;color:#7a1426;margin-top:4px}
+.place .when{font-style:italic;font-size:17px;color:#4a2a2acc;margin-top:2px}
+.place .adr{font-size:17px;margin-top:8px;color:#4a2a2acc}.place .adr b{color:#7a1426}
+.place .map{margin-top:22px}
+#rsvp{padding:90px 20px;text-align:center;background:#fcf8f2;border-top:1px solid #e8cfa84d}
+#rsvp h2{font:400 clamp(44px,10vw,64px) 'Great Vibes',cursive;color:#7a1426}
+#rsvp .msg{font-style:italic;font-size:19px;color:#4a2a2acc;max-width:520px;margin:0 auto}
+.rg{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px;max-width:780px;margin:38px auto 0}
+.rc{display:flex;flex-direction:column;align-items:center;gap:4px;padding:24px 16px;border-radius:22px;border:1px solid #e8cfa8;background:#ffffffb3;box-shadow:0 14px 40px -18px #5c0f1455}
+.rc .nm2{font:400 34px/1.1 'Great Vibes',cursive;color:#b6203a}
+.rc .rel{font:600 11px 'Cinzel',serif;letter-spacing:.2em;color:#a0364f;text-transform:uppercase}
+.rc .ph{margin-top:8px;font:600 15px 'Cinzel',serif;color:#7a1426;letter-spacing:.05em}
+.rc .acts{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;justify-content:center}
+.rb{display:inline-block;padding:8px 16px;border-radius:999px;font:600 11px 'Cinzel',serif;letter-spacing:.1em;text-decoration:none;color:#fff;background:linear-gradient(135deg,#d19a4a,#9a6a24)}
+.rb.wa{background:linear-gradient(135deg,#34c759,#1f9a43)}
+.tg{margin-top:30px}
+.tg .big{font:400 clamp(34px,8vw,48px) 'Great Vibes',cursive;color:#b6203a;margin-top:2px}
+.names{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 30px;max-width:560px;margin:4px auto 0}
+.names span{font:400 clamp(26px,6vw,34px) 'Great Vibes',cursive;color:#b6203a}
+.firm{display:inline-block;margin-top:10px;padding:12px 28px;border:1px solid #c28b3a;border-radius:14px;background:#fff8e8e6;
+  font:700 clamp(14px,3.8vw,19px) 'Cinzel',serif;letter-spacing:.14em;color:#7a1426;box-shadow:0 8px 24px -10px #5c0f1466}
+/* ---------- MOBILE-FRIENDLY EVENT CARDS ---------- */
+body{overflow-x:hidden;-webkit-text-size-adjust:100%}
+.glass{margin-top:var(--mm,70px);margin-left:0;margin-right:0}              /* phones */
+@media (min-width:700px){
+  .glass{margin-top:var(--mt);margin-left:var(--mlr);margin-right:var(--mlr)} /* tablet / desktop = your values */
+}
+@media (max-width:699px){
+  #events{padding:56px 12px 64px}
+  .cards{gap:36px;margin-top:36px}
+  .ev{min-height:480px;padding:16px 10px 22px;border-radius:22px}
+  .glass{padding:18px 12px;border-radius:22px}
+  .glass .logo{width:40px;height:40px}
+  .glass h3{font-size:10px;letter-spacing:.14em}
+  .glass .l{font-size:14px}
+  .glass hr{margin:12px 0}
+  .glass h2{font-size:clamp(17px,5.4vw,24px);letter-spacing:.08em}
+  .glass .pill{font-size:11px;padding:7px 14px;max-width:100%;text-align:center;line-height:1.4}
+  .times{max-width:100%;padding:10px 14px;font-size:14px}
+  .times p{gap:8px;flex-wrap:wrap}
+  .times b{text-align:right}
+  .where{font-size:12px}
+  .couple{width:min(200px,54vw);margin-top:18px}
+}
+
+/* ---------- WELCOME PAGE: clearer text ---------- */
+/* soft cream glow behind all the text so it stands out from the floral background */
+.wrap:before{content:"";position:absolute;inset:-16px -12px;z-index:-1;border-radius:44px;pointer-events:none;
+  background:radial-gradient(ellipse at center,#fffaf0f2 40%,#fffaf000 78%)}
+.pill{background:#fffaf0;color:#3d0a10;font-size:12px;border-color:#c9a45c}
+.verse{background:#fffaf0;border-color:#c9a45c}
+.verse .hi{font-size:17px;color:#3d0a10}
+.inv{font-size:20px;font-weight:600;line-height:1.5;color:#3d0a10;max-width:340px;text-shadow:0 1px 0 #fff}
+.nm{color:#a3122c;text-shadow:0 2px 0 #fffaf0,0 0 14px #fffaf0}
+.par{font-size:20px;font-weight:700;color:#3d0a10;text-shadow:0 1px 0 #fff}
+.weds{font-size:34px;color:#5c0f14;text-shadow:0 1px 0 #fff}
+@media (max-width:480px){
+  .inv{font-size:15px;max-width:300px}
+  .par{font-size:17px}
+}
+/* ---------- FLOWERS: clearly visible, but behind all text ---------- */
+#shower{z-index:1}
+#shower .f{filter:drop-shadow(0 3px 5px #0004)}
+.ev{isolation:auto}                                   /* lets flowers pass over card backgrounds */
+.stage .cap,.stage .env,.stage .ganesh{z-index:3}
+.wrap,.shiva,.bells{z-index:3}
+#save .in,#venue .in,#thanks>*,#rsvp>*,#foot>*,#events .t,#events .st,#events .divider{position:relative;z-index:3}
+/* ---------- WELCOME PAGE: fix overlapping text ---------- */
+.wrap{max-width:480px}
+.inv{margin-top:20px;margin-bottom:12px;line-height:1.55;max-width:400px}
+.nm{line-height:1.35;margin-top:8px;padding-bottom:6px;font-size:clamp(58px,15vw,92px)}
+.par{margin-top:10px;line-height:1.5}
+.weds{margin:22px 0 6px;line-height:1.3}
+.nm + .par + .weds + .nm{margin-top:10px}
+.invite-line{font-size:18px;line-height:1.5;font-weight:600;max-width:390px;margin:18px auto 12px}
+@media (max-width:480px){.invite-line{font-size:15px;max-width:320px;margin:14px auto 10px}}
+.shiva{margin-top:20px}
+@media (max-width:480px){
+  .nm{font-size:clamp(54px,17vw,72px)}
+  .inv{font-size:15px;max-width:320px}
+}
+.firm{display:block;width:fit-content;max-width:100%;margin:12px auto 0}
+/* ---------- CLEARER LABELS (RSVP, LOVINGLY INVITED BY, etc.) ---------- */
+.small{font:700 17px 'Cinzel',serif;letter-spacing:.2em;color:#7a1426}
+#thanksList .small{display:inline-block;padding-bottom:5px;border-bottom:1px solid #c28b3a}
+@media (max-width:480px){
+  .small{font-size:13px;letter-spacing:.16em}
+}
+
+/* ---------- SMALLER CONTACT DETAILS ---------- */
+#rsvp{padding:64px 16px}
+#rsvp h2{font-size:clamp(32px,7vw,44px)}
+#rsvp .small{font-size:12px}
+#rsvp .msg{font-size:16px}
+.rg{grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;max-width:680px;margin-top:26px}
+.rc{padding:16px 12px;border-radius:18px;gap:2px}
+.rc .nm2{font-size:26px}
+.rc .rel{font-size:10px;letter-spacing:.16em}
+.rc .ph{font-size:13px;margin-top:6px}
+.rc .acts{margin-top:10px;gap:6px}
+.rb{padding:6px 12px;font-size:10px}
+
+/* Make event dates bold and clear on mobile */
+.glass .dt {
+  font-family: 'Cinzel', serif !important;
+  font-size: 22px !important;
+  font-weight: 900 !important;
+  letter-spacing: 0.04em !important;
+  line-height: 1.5 !important;
+  color: #5c0f14 !important;
+  text-shadow: 0 1px 0 #ffffff, 0 0 2px #ffffff !important;
+  -webkit-text-stroke: 0.35px currentColor;
+}
+
+/* Improve readability on phones */
+
+/* Apply bold styling to dates on ALL event cards */
+.glass .dt {
+  font-family: 'Cinzel', serif !important;
+  font-size: 22px !important;
+  font-weight: 900 !important;
+  letter-spacing: 0.04em !important;
+  line-height: 1.5 !important;
+  color: #5c0f14 !important;
+  text-shadow: 0 1px 0 #ffffff, 0 0 2px #ffffff !important;
+  -webkit-text-stroke: 0.35px currentColor;
+}
+
+/* Make dates more prominent on mobile */
+@media (max-width: 699px) {
+  .glass .dt {
+    font-size: 23px !important;
+    font-weight: 900 !important;
+    letter-spacing: 0.02em !important;
+    line-height: 1.6 !important;
+    padding: 5px 10px;
+    background: #fff8e8ed;
+    border: 1px solid #c28b3a;
+    border-radius: 10px;
+    text-shadow: none !important;
+    -webkit-text-stroke: 0.4px currentColor;
+  }
+}
+
+/* Make every event schedule entry bold */
+.times p,
+.times p span,
+.times p b {
+  font-weight: 800 !important;
+}
+
+/* Improve schedule readability on mobile */
+@media (max-width: 699px) {
+  .times p {
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  .times p span,
+  .times p b {
+    font-weight: 900 !important;
+  }
+}
+
+/* Make venue/location details bold too */
+.place .when,
+.place .adr,
+.place .adr b,
+.place .lab {
+  font-weight: 700 !important;
+}
+
+
+/* Bolder dates on every event card */
+.glass p.dt {
+  font-family: 'Cinzel', serif !important;
+  font-size: 23px !important;
+  font-weight: 900 !important;
+  color: #5c0f14 !important;
+  -webkit-text-stroke: 0.6px #5c0f14;
+  text-shadow: none !important;
+  letter-spacing: 0.03em !important;
+  line-height: 1.5 !important;
+}
+
+/* Extra emphasis on mobile */
+@media (max-width: 699px) {
+  .glass p.dt {
+    font-size: 24px !important;
+    font-weight: 900 !important;
+    -webkit-text-stroke: 0.8px #5c0f14;
+    padding: 5px 10px;
+    background: #fff8e8;
+    border: 1px solid #c28b3a;
+    border-radius: 10px;
+  }
+}
+
+/* Bold every event schedule entry */
+.glass .times p span,
+.glass .times p b {
+  font-weight: 800 !important;
+}
+
+.glass .times p b {
+  color: #5c0f14 !important;
+}
+
+@media (max-width: 699px) {
+  .glass .times p span,
+  .glass .times p b {
+    font-weight: 900 !important;
+  }
+}
+
+/* Make all event dates bold and prominent */
+.ev .glass .dt {
+  font-family: 'Cinzel', serif !important;
+  font-size: 27px !important;
+  font-weight: 900 !important;
+  color: #5c0f14 !important;
+  -webkit-text-stroke: 1px #5c0f14;
+  letter-spacing: 0.02em !important;
+  line-height: 1.4 !important;
+}
+
+/* Increase event schedule table text size */
+.ev .glass .times {
+  max-width: 100%;
+  font-size: 22px !important;
+  padding: 16px 20px !important;
+}
+
+.ev .glass .times p {
+  font-size: 22px !important;
+  line-height: 1.6 !important;
+  gap: 12px !important;
+}
+
+.ev .glass .times p span,
+.ev .glass .times p b {
+  font-size: 22px !important;
+  font-weight: 700 !important;
+}
+
+/* Mobile adjustments */
+@media (max-width: 699px) {
+  .ev .glass .dt {
+    font-size: 27px !important;
+    font-weight: 900 !important;
+    -webkit-text-stroke: 1px #5c0f14;
+  }
+
+  .ev .glass .times {
+    padding: 16px 14px !important;
+  }
+
+  .ev .glass .times p {
+    font-size: 20px !important;
+    line-height: 1.7 !important;
+    gap: 8px !important;
+  }
+
+  .ev .glass .times p span,
+  .ev .glass .times p b {
+    font-size: 20px !important;
+    font-weight: 700 !important;
+  }
+}
+/* ---------- EVENT DATE BADGE (identical on every card) ---------- */
+.ev .glass .date-badge{
+  display:flex;flex-direction:column;align-items:center;gap:2px;
+  margin-top:14px;padding:10px 22px;max-width:100%;
+  background:#fff8e8;border:1.5px solid #c28b3a;border-radius:14px;
+  box-shadow:0 6px 18px -8px #5c0f1480;text-align:center;
+  font-family:'Cinzel',serif;color:#5c0f14;
+}
+.ev .glass .date-badge .db-date{font-size:22px;font-weight:800;letter-spacing:.03em;line-height:1.3}
+.ev .glass .date-badge .db-time{font-size:17px;font-weight:700;letter-spacing:.08em;color:#7a1426}
+
+@media (max-width:699px){
+  .ev .glass .date-badge{width:100%;padding:10px 12px}
+  .ev .glass .date-badge .db-date{font-size:21px}
+  .ev .glass .date-badge .db-time{font-size:16px}
+}
+
+/* ---------- TIME COLOUR = DATE COLOUR ---------- */
+.ev .glass .date-badge .db-date,
+.ev .glass .date-badge .db-time{color:#5c0f14}
+
+/* ---------- LARGER EVENT NAMES ---------- */
+.ev .glass h2{
+  font-size:clamp(26px,6.5vw,36px);
+  line-height:1.3;
+  text-align:center;
+}
+@media (max-width:699px){
+  .ev .glass h2{
+    font-size:clamp(22px,6.6vw,29px);
+    letter-spacing:.06em;
+  }
+}
+
+/* ---------- BOLDER WEDDING TABLE ---------- */
+.ev.wedding .glass .times p span,
+.ev.wedding .glass .times p b{
+  font-weight:900 !important;
+  color:#5c0f14 !important;
+  font-size:24px !important;
+  letter-spacing:.01em;
+}
+
+/* ================= WEDDING TABLE: aligned rows ================= */
+/* activity on the left, time on the right, always on the same line */
+.ev.wedding .glass .times{max-width:420px;padding:16px 18px !important}
+.ev.wedding .glass .times p{
+  display:grid !important;
+  grid-template-columns:minmax(0,1fr) auto;
+  column-gap:12px !important;
+  row-gap:0 !important;
+  align-items:baseline;
+  font-size:24px !important;
+  line-height:1.5 !important;
+}
+.ev.wedding .glass .times p span{font-size:24px !important;text-align:left}
+.ev.wedding .glass .times p b{font-size:24px !important;text-align:right}
+
+@media (max-width:699px){
+  .ev.wedding .glass .times{padding:12px 12px !important}
+  .ev.wedding .glass .times p{column-gap:8px !important}
+  .ev.wedding .glass .times p,
+  .ev.wedding .glass .times p span,
+  .ev.wedding .glass .times p b{font-size:17px !important;line-height:1.55 !important}
+}
+
+/* ================= CLEARER TEXT ABOVE THE DATE (all events) ================= */
+/* stronger frosted panel so the text stands out from the picture */
+.ev .glass{background:#fff8e8bd !important;border-color:#ffffffb3 !important}
+
+/* dark, readable colour for each event */
+.ev.haldi   .glass{color:#7c2d12 !important}
+.ev.mehndi  .glass{color:#064e3b !important}
+.ev.sangeet .glass{color:#47296b !important}
+.ev.wedding .glass{color:#5c0f14 !important}
+
+/* "PLEASE JOIN US FOR ..." */
+.ev .glass h3{
+  font-size:13px;font-weight:700;letter-spacing:.14em;
+  opacity:1 !important;color:inherit;
+  text-shadow:0 1px 0 #ffffffcc;
+}
+/* the italic line under it */
+.ev .glass .l{
+  font-size:21px;font-weight:600;line-height:1.35;
+  color:inherit !important;
+  text-shadow:0 1px 0 #ffffffcc;
+}
+
+@media (max-width:699px){
+  .ev .glass h3{font-size:12px;letter-spacing:.08em}
+  .ev .glass .l{font-size:18px}
+}
+/* ---------- HOSTS LINE: one line, bold, no box ---------- */
+.hosts{
+  display:block;
+  max-width:100%;
+  margin:18px 0 2px;
+  white-space:nowrap;                      /* stays on ONE line */
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(20px,4.7vw,24px);        /* shrinks on small phones so it still fits */
+  font-weight:800;
+  color:#3d0a10;
+  text-shadow:0 1px 0 #fff;
+  text-align:center;
+}
+.inv{margin-top:6px}
+
+</style>
+</head>
+<body>
+<div id="shower" aria-hidden="true"></div>
+<div id="bfly" class="hidden" aria-hidden="true"><svg width="38" height="32" viewBox="0 0 64 52"><ellipse cx="32" cy="26" rx="1.6" ry="11" fill="#1f2937"/><circle cx="32" cy="14" r="2.2" fill="#1f2937"/><path d="M30 22C10 10 2 22 6 32c4 10 18 6 24-2zM30 30C18 38 10 44 14 48c6 2 14-6 16-12z" fill="#3b82f6"/><path d="M34 22C54 10 62 22 58 32c-4 10-18 6-24-2zM34 30c12 8 20 14 16 18-6 2-14-6-16-12z" fill="#60a5fa"/></svg></div>
+
+<div class="stage" id="stage">
+  <img class="bg" src="images/g-envelope-bg.png" alt="" onerror="this.remove()">
+
+  <img class="ganesh" src="images/ganesh-idol.png" alt="Lord Ganesha"
+       onerror="this.outerHTML='<div class=ganesh style=font-size:64px;text-align:center>🪔</div>'">
+
+  <button class="env" id="env" aria-label="Click here to open the invitation">
+    <div class="paper"></div>
+    <svg class="print" viewBox="0 0 200 200" aria-hidden="true">
+      <defs><g id="f" fill="none" stroke="#f4d9d0" stroke-width="1.2">
+        <circle cx="0" cy="-6" r="4"/><circle cx="6" cy="-2" r="4"/><circle cx="4" cy="5" r="4"/>
+        <circle cx="-4" cy="5" r="4"/><circle cx="-6" cy="-2" r="4"/><circle cx="0" cy="0" r="1.6" fill="#f4d9d0"/></g></defs>
+      <path stroke="#f4d9d0" stroke-width="1" fill="none" d="M100 100 C70 80 40 70 25 40 M100 100 C130 80 160 70 175 40 M100 100 C80 120 50 130 30 165 M100 100 C120 120 150 130 170 165 M100 100 C100 70 100 50 100 20"/>
+      <use href="#f" x="25" y="40"/><use href="#f" x="60" y="60"/><use href="#f" x="175" y="40"/><use href="#f" x="140" y="60"/>
+      <use href="#f" x="100" y="22"/><use href="#f" x="30" y="165"/><use href="#f" x="65" y="140"/>
+      <use href="#f" x="170" y="165"/><use href="#f" x="135" y="140"/>
+    </svg>
+    <img class="envimg" id="envimg" src="images/maroonenvelop.png" alt="Wedding invitation envelope"
+         onload="this.parentNode.classList.add('has-img')" onerror="this.remove()">
+    <span class="seal" id="seal">
+      <span></span>
+      <img src="images/PSLogo.png" alt="Monogram" onerror="this.remove()">
+    </span>
+    <span class="hint">CLICK HERE</span>
+  </button>
+
+  <div class="cap">
+    <h1>YOU’RE INVITED</h1>
+    <!----<p>Tap the logo to open our invitation</p>---->
+  </div>
+</div>
+
+<audio id="music" src="images/background.mp3" preload="auto" loop></audio>
+<button class="mute hidden" id="mute" aria-label="Mute music">🔊</button>
+
+<main id="invite" class="hidden">
+  <div class="bells" aria-hidden="true">
+    <div><span class="bell" style="--h:90px">🔔</span><span class="bell" style="--h:40px;animation-delay:.8s">🔔</span></div>
+    <div><span class="bell" style="--h:60px;animation-delay:.5s">🔔</span><span class="bell" style="--h:110px;animation-delay:1.1s">🔔</span></div>
+  </div>
+
+  <div class="wrap">
+    <img class="gimg" src="images/ganesh-idol.png" alt="Lord Ganesha" style="animation-delay:.1s" onerror="this.outerHTML='<div style=font-size:56px>🪔</div>'">
+    <div class="pill" style="animation-delay:.2s">|| Om Shree Ganeshaya Namah ||</div>
+
+    <div class="verse" style="animation-delay:.4s">
+      <p class="hi">मङ्गलम् भगवान विष्णुः मङ्गलम् गरुडध्वजः ।<br>मङ्गलम् पुण्डरी काक्षः मङ्गलाय तनो हरिः ।।</p>
+      <!----<small>Mangalam Bhagwan Vishnu · Mangalam Garudadhwajah<br>Mangalam Pundarikakshah · Mangalaya Tano Harih</small> ---->
+    </div>
+
+<p class="inv invite-line" style="animation-delay:.7s">With the blessings of our parents, we warmly invite you to celebrate our wedding</p>
+    <div class="nm" style="animation-delay:.9s">Sonali</div>
+    <p class="par" style="animation-delay:1.1s">D/o Mrs. Manju &amp; Mr. Shyam Sunder Goel</p>
+    <div class="weds" style="animation-delay:1.3s">weds</div>
+    <div class="nm" style="animation-delay:1.5s">Piyush</div>
+    <p class="par" style="animation-delay:1.7s">S/o Mrs. Yogita &amp; Mr. Mukesh Jain</p>
+  </div>
+
+  <img class="shiva" src="images/g-shiva-parvati.png" alt="Shiva-Parvati" onerror="this.outerHTML='<div class=shiva style=font-size:70px;text-align:center>🔱💞</div>'">
+</main>
+
+
+<section id="save" class="hidden">
+  <img class="leaf" src="images/wedding-hero.jpg" alt="" onerror="this.remove()">
+  <div class="in">
+    <h2>SAVE THE DATE</h2>
+    <div class="divider"><i></i><span>❀</span><i></i></div>
+    <div class="scwrap">
+      <div class="scratch">
+        <div class="under"><b>SAVE THE DATE</b><strong id="dateLabel">5th December 2026</strong></div>
+        <canvas id="cv"></canvas>
+      </div>
+    </div>
+    <div class="count" id="count"></div>
+  </div>
+</section>
+
+<section id="events" class="hidden">
+  <h2 class="t">EVENTS SCHEDULE</h2>
+  <p class="st">CELEBRATE WITH US</p>
+  <div class="divider"><i></i><span>❀</span><i></i></div>
+  <div class="cards" id="cards"></div>
+</section>
+
+<section id="thanks" class="hidden">
+  <h2>Awaiting Your Noble Presence</h2>
+  <div class="divider"><i></i><span>❀</span><i></i></div>
+  <p class="msg">Join us as we celebrate love, laughter, and the beginning of forever beautiful together. 🧿</p>
+  <div class="divider"><i style="width:40px"></i></div>
+  <div id="thanksList"></div>
+  <p style="font-size:30px;font-style:italic;color:#4a2a2a99;margin-top:26px">Eagerly awaiting the pleasure of your presence and blessings.</p>
+</section>
+
+<section id="venue" class="hidden">
+  <img class="leaf" src="images/wedding-hero.jpg" alt="" onerror="this.remove()">
+  <div class="in">
+    <!---<p class="small">WHERE WE CELEBRATE</p>--->
+    <h2>Locations</h2>
+    <div class="divider"><i></i><span>❀</span><i></i></div>
+    <div id="places"></div>
+  </div>
+</section>
+
+<section id="rsvp" class="hidden">
+  <h2>Contact Details</h2>
+  <div class="divider"><i></i><span>❀</span><i></i></div>
+  <p class="msg" id="rsvpMsg"></p>
+  <div class="rg" id="rsvpList"></div>
+</section>
+
+<footer id="foot" class="hidden">
+  <p class="wl">WITH LOVE</p>
+  <h3>Sonali &amp; Piyush</h3>
+  <div class="dv"><i></i><span style="font-size:26px">❤️</span><i></i></div>
+  <p class="d">5th December 2026</p>
+  
+</footer>
+
+<script>
+"use strict";
+
+/* =========================================================
+   1. SMALL HELPERS
+   ========================================================= */
+
+const getElement = (id) => document.getElementById(id);
+
+const FLOWER_EMOJIS = ["🌸", "🍃", "🌺", "🌼"];
+
+function randomBetween(min, max) {
+  return min + Math.random() * (max - min);
+}
+
+function makePetalBurst(count, distanceMin, distanceMax) {
+  return Array.from({ length: count }, (_, index) => {
+    const angle = randomBetween(0, Math.PI * 2);
+    const distance = randomBetween(distanceMin, distanceMax);
+    const x = Math.cos(angle) * distance;
+    const y = Math.sin(angle) * distance;
+
+    return `
+      <span style="--x:${x}px; --y:${y}px">
+        ${FLOWER_EMOJIS[index % FLOWER_EMOJIS.length]}
+      </span>
+    `;
+  }).join("");
+}
+
+function showSections(ids) {
+  ids.forEach((id) => getElement(id)?.classList.remove("hidden"));
+}
+
+
+/* =========================================================
+   2. OPENING ENVELOPE AND BACKGROUND MUSIC
+   ========================================================= */
+
+function prepareEnvelopeImage() {
+  const envelopeImage = getElement("envimg");
+
+  // The image might have loaded before its onload handler ran.
+  if (envelopeImage?.complete && envelopeImage.naturalWidth > 0) {
+    getElement("env").classList.add("has-img");
+  }
+}
+
+function playBackgroundMusic() {
+  const music = getElement("music");
+  music.volume = 0.45;
+
+  // Browsers may block playback; the invitation should still open.
+  music.play().catch(() => {});
+  getElement("mute").classList.remove("hidden");
+}
+
+function addEnvelopePetalBurst(envelope) {
+  const burst = document.createElement("div");
+  burst.className = "burst";
+  burst.innerHTML = makePetalBurst(28, 120, 340);
+  envelope.appendChild(burst);
+}
+
+function revealInvitation() {
+  const shower = getElement("shower");
+  const invitation = getElement("invite");
+
+  getElement("stage").classList.add("hidden");
+
+  // Remove the falling-flower overlay after the opening animation.
+  shower.style.transition = "opacity 0.3s";
+  shower.style.opacity = "0";
+
+  window.setTimeout(() => shower.remove(), 400);
+
+  showSections([
+    "invite",
+    "save",
+    "events",
+    "thanks",
+    "venue",
+    "rsvp",
+    "foot",
+    "bfly"
+  ]);
+
+  initializeScratchCard();
+
+  // Wait for the invitation to become visible before fading it in.
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => invitation.classList.add("show"));
+  });
+
+  window.scrollTo(0, 0);
+}
+
+function openInvitation() {
+  const stage = getElement("stage");
+  const envelope = getElement("env");
+
+  // Prevent the opening animation from running more than once.
+  if (envelope.dataset.opened === "true") return;
+  envelope.dataset.opened = "true";
+
+  playBackgroundMusic();
+  stage.classList.add("go");
+  addEnvelopePetalBurst(envelope);
+  envelope.classList.add("opening");
+
+  window.setTimeout(() => stage.classList.add("gone"), 900);
+  window.setTimeout(revealInvitation, 900);
+}
+
+function prepareWelcomeBackground() {
+  const backgroundImage = new Image();
+
+  backgroundImage.onerror = () => {
+    getElement("invite").classList.add("nobg");
+  };
+
+  backgroundImage.src = "images/g-welcome-bg.png";
+}
+
+function toggleMusic() {
+  const music = getElement("music");
+  music.muted = !music.muted;
+
+  getElement("mute").textContent = music.muted ? "🔇" : "🔊";
+}
+
+function setupEnvelope() {
+  prepareEnvelopeImage();
+  prepareWelcomeBackground();
+
+  getElement("env").addEventListener("click", openInvitation);
+  getElement("mute").addEventListener("click", toggleMusic);
+}
+
+
+/* =========================================================
+   3. SAVE-THE-DATE SCRATCH CARD AND COUNTDOWN
+   ========================================================= */
+
+// Change the date here if the wedding date changes.
+const WEDDING_DATE = "2026-12-05T00:00:00+05:30";
+
+let countdownInterval = null;
+
+function updateCountdown() {
+  const remainingMs = Math.max(
+    0,
+    new Date(WEDDING_DATE).getTime() - Date.now()
+  );
+
+  const countdownValues = [
+    [Math.floor(remainingMs / 86400000), "Days"],
+    [Math.floor((remainingMs / 3600000) % 24), "Hours"],
+    [Math.floor((remainingMs / 60000) % 60), "Minutes"],
+    [Math.floor((remainingMs / 1000) % 60), "Seconds"]
+  ];
+
+  getElement("count").innerHTML = countdownValues
+    .map(([value, label]) => `
+      <div>
+        <b>${String(value).padStart(2, "0")}</b>
+        <span>${label}</span>
+      </div>
+    `)
+    .join("");
+}
+
+function drawScratchCover(canvas, context, width, height) {
+  const gradient = context.createLinearGradient(0, 0, width, height);
+
+  gradient.addColorStop(0, "#5c0f14");
+  gradient.addColorStop(0.25, "#8b1e24");
+  gradient.addColorStop(0.5, "#b3262d");
+  gradient.addColorStop(0.75, "#8b1e24");
+  gradient.addColorStop(1, "#4a0b10");
+
+  context.fillStyle = gradient;
+  context.fillRect(0, 0, width, height);
+
+  context.fillStyle = "#f8d7a8";
+  context.font = "600 14px Cinzel, serif";
+  context.textAlign = "center";
+  context.textBaseline = "middle";
+  context.fillText("✦  SCRATCH TO REVEAL  ✦", width / 2, height / 2);
+}
+
+function clearScratchAtPosition(canvas, context, clientX, clientY) {
+  const bounds = canvas.getBoundingClientRect();
+
+  context.globalCompositeOperation = "destination-out";
+  context.beginPath();
+  context.arc(clientX - bounds.left, clientY - bounds.top, 28, 0, Math.PI * 2);
+  context.fill();
+}
+
+function revealCountdown(canvas, context) {
+  const pixels = context.getImageData(
+    0,
+    0,
+    canvas.width,
+    canvas.height
+  ).data;
+
+  let transparentPixels = 0;
+  let sampledPixels = 0;
+
+  // Check every 160th alpha value to estimate how much has been scratched.
+  for (let index = 3; index < pixels.length; index += 160) {
+    sampledPixels++;
+
+    if (pixels[index] < 60) {
+      transparentPixels++;
+    }
+  }
+
+  const scratchedRatio = transparentPixels / sampledPixels;
+
+  if (scratchedRatio <= 0.45 || canvas.dataset.revealed === "true") {
+    return;
+  }
+
+  canvas.dataset.revealed = "true";
+  context.clearRect(0, 0, canvas.width, canvas.height);
+  canvas.style.pointerEvents = "none";
+
+  makePetalBurstAt(getElement("save").querySelector(".scwrap"));
+  getElement("count").classList.add("on");
+
+  updateCountdown();
+
+  // Start only one countdown timer.
+  if (countdownInterval === null) {
+    countdownInterval = window.setInterval(updateCountdown, 1000);
+  }
+}
+
+function makePetalBurstAt(container) {
+  const burst = document.createElement("div");
+  burst.className = "burst";
+  burst.innerHTML = makePetalBurst(36, 100, 340);
+  container.appendChild(burst);
+
+  window.setTimeout(() => burst.remove(), 1400);
+}
+
+function initializeScratchCard() {
+  const canvas = getElement("cv");
+  const bounds = canvas.parentNode.getBoundingClientRect();
+  const pixelRatio = window.devicePixelRatio || 1;
+  const context = canvas.getContext("2d");
+
+  canvas.width = bounds.width * pixelRatio;
+  canvas.height = bounds.height * pixelRatio;
+  context.scale(pixelRatio, pixelRatio);
+
+  drawScratchCover(canvas, context, bounds.width, bounds.height);
+
+  let isScratching = false;
+
+  canvas.addEventListener("pointerdown", (event) => {
+    if (canvas.dataset.revealed === "true") return;
+
+    isScratching = true;
+    canvas.setPointerCapture(event.pointerId);
+
+    clearScratchAtPosition(canvas, context, event.clientX, event.clientY);
+  });
+
+  canvas.addEventListener("pointermove", (event) => {
+    if (!isScratching) return;
+
+    event.preventDefault();
+    clearScratchAtPosition(canvas, context, event.clientX, event.clientY);
+  });
+
+  function finishScratching() {
+    if (!isScratching) return;
+
+    isScratching = false;
+    revealCountdown(canvas, context);
+  }
+
+  canvas.addEventListener("pointerup", finishScratching);
+  canvas.addEventListener("pointercancel", finishScratching);
+  canvas.addEventListener("pointerleave", finishScratching);
+}
+
+
+/* =========================================================
+   4. VENUE AND EVENT INFORMATION
+   Edit the information in these objects to update the website.
+   ========================================================= */
+
+const PLACES = {
+  res: {
+    label: "HALDI & SANGEET VENUE",
+    title: "Maharaja Agrasen Bhawan",
+    when: "",
+    address: "Near Devi Mandir , Gharaunda",
+    side: "",
+    link: "https://maps.app.goo.gl/a1hnfN6bTJiEPXyc9?g_st=aw"
+  },
+
+  haldi: {
+    title: "Maharaja Agrasen Bhawan, Near Devi Mandir , Gharaunda",
+    address: "Maharaja Agrasen Bhawan, Near Devi Mandir , Gharaunda",
+    link: "https://maps.app.goo.gl/a1hnfN6bTJiEPXyc9?g_st=aw"
+  },
+
+  venue: {
+    label: "WEDDING VENUE",
+    title: "Maharaja Aggarsain Bhawan",
+    when: "Baraat · Varmala · Rituals  |  5th December 2026",
+    address: "Near Govt. College Ground, Hisar",
+    side: "(Big Lawn )",
+    link: ""
+  }
+};
+
+function getMapsLink(place) {
+  if (place.link) return place.link;
+
+  return (
+    "https://www.google.com/maps/search/?api=1&query=" +
+    encodeURIComponent(place.address)
+  );
+}
+
+const EVENTS = [
+  {
+    key: "haldi",
+    location: "haldi",
+    locationLabel: "Maharaja Agrasen Bhawan, Near Devi Mandir , Gharaunda",
+    background: "g-haldi-bg.png",
+    picture: "haldi.png",
+    emoji: "🌼",
+    desktopTop: 96,
+    desktopSide: 130,
+    mobileTop: 80,
+    hashtag: "#SunMeetsSky",
+    timeOfDay: "A MORNING",
+    description: "Filled with love, laughter and turmeric.",
+    name: "HALDI CEREMONY",
+    time: "3rd December 2026 | 11:00 AM",
+    color: "#b45309",
+    pillColor: "#92400e",
+    pillBackground: "#f59e0b1a",
+    pillBorder: "#d9770650"
+  },
+  {
+    key: "mehndi",
+    location: "haldi",
+    locationLabel: "Maharaja Agrasen Bhawan, Near Devi Mandir , Gharaunda",
+    background: "g-mehndi-bg.png",
+    picture: "mehndi.png",
+    emoji: "🤲",
+    desktopTop: 130,
+    desktopSide: 125,
+    mobileTop: 28,
+    hashtag: "#MehndiHaiRachneWali",
+    timeOfDay: "AN EVENING",
+    description: "Filled with vibrant hues, joyful moments and the fragrance of henna.",
+    name: "MEHNDI CEREMONY",
+    time: "3rd December 2026 | 3:00 PM",
+    color: "#065f46",
+    pillColor: "#065f46",
+    pillBackground: "#10b9811a",
+    pillBorder: "#05966950"
+  },
+  {
+    key: "sangeet",
+    location: "haldi",
+    locationLabel: "Maharaja Agrasen Bhawan, Near Devi Mandir , Gharaunda",
+    background: "g-sangeet-bg.png",
+    picture: "sangeet.png",
+    emoji: "🎶",
+    desktopTop: 130,
+    desktopSide: 135,
+    mobileTop: 70,
+    darkCard: true,
+    hashtag: "#YeShaamShandaar",
+    timeOfDay: "AN EVENING",
+    description: "Where melodies meet memories and hearts dance with joy.",
+    name: "SANGEET CELEBRATION",
+    date: "4th December 2026",
+    color: "#fde68a",
+    titleColor: "#47296b",
+    pillColor: "#47296b",
+    pillBackground: "#0003",
+    pillBorder: "#e8cfa840",
+    whereColor: "#47296b",
+    schedule: [
+      ["✦ Sangeet Celebration", "7:00 PM"],
+      ["✦ Dinner", "8:00 PM"]
+    ]
+  },
+  {
+    key: "wedding",
+    location: "venue",
+    locationLabel: "AT MAHARAJA AGGARSAIN BHAWAN , HISAR",
+    background: "g-wedding-bg.png",
+    picture: "wedding.png",
+    emoji: "💍",
+    desktopTop: 250,
+    desktopSide: 130,
+    mobileTop: 90,
+    darkCard: true,
+    timeOfDay: "A SACRED CELEBRATION",
+    description: "As two hearts, two families and two journeys become one.",
+    name: "WEDDING CEREMONY",
+    date: "5th December 2026",
+    color: "#7f1d1d",
+    titleColor: "#7f1d1d",
+    schedule: [
+      ["✦ Reception of Barat", "7:00 PM"],
+      ["✦ Dinner", "8:00 PM"],
+      ["✦ Phere", "Taaron Ki Chhaon Mein"]
+    ]
+  }
+];
+
+
+/* =========================================================
+   5. EVENT CARD DECORATIONS
+   ========================================================= */
+
+function repeatHtml(count, createHtml) {
+  return Array.from({ length: count }, (_, index) => createHtml(index)).join("");
+}
+
+function createHaldiDecorations() {
+  return repeatHtml(15, () => `
+    <i
+      class="tdot"
+      style="
+        left:${randomBetween(0, 95)}%;
+        top:${randomBetween(10, 90)}%;
+        animation-delay:${randomBetween(0, 3)}s;
+        animation-duration:${randomBetween(2.5, 5.5)}s;
+      ">
+    </i>
+  `);
+}
+
+function createMehndiDecorations() {
+  const vinePath = `
+    <path
+      stroke="#065f46"
+      opacity=".35"
+      d="M0 20C10 20 20 10 20 0
+         M0 40C20 40 40 20 40 0
+         M0 60C30 60 60 30 60 0
+         M0 80C40 80 80 40 80 0">
+    </path>
+  `;
+
+  return `
+    <svg class="vine" style="left:0" viewBox="0 0 100 100">${vinePath}</svg>
+    <svg class="vine" style="right:0;transform:scaleX(-1)" viewBox="0 0 100 100">
+      ${vinePath}
+    </svg>
+  `;
+}
+
+function createSangeetDecorations() {
+  const lights = repeatHtml(
+    12,
+    (index) => `<i style="animation-delay:${index * 0.18}s"></i>`
+  );
+
+  const notes = repeatHtml(4, (index) => `
+    <span
+      class="note"
+      style="
+        left:${randomBetween(15, 85)}%;
+        animation-delay:${index * 1.6}s;
+      ">
+      ${index % 2 ? "🎶" : "🎵"}
+    </span>
+  `);
+
+  return `<div class="lights">${lights}</div>${notes}`;
+}
+
+function createWeddingDecorations() {
+  return repeatHtml(6, () => `
+    <span
+      class="cp"
+      style="
+        left:${randomBetween(10, 90)}%;
+        animation-duration:${randomBetween(12, 20)}s;
+        animation-delay:${randomBetween(0, 5)}s;
+      ">
+      🌸
+    </span>
+  `);
+}
+
+const EVENT_DECORATIONS = {
+  haldi: createHaldiDecorations,
+  mehndi: createMehndiDecorations,
+  sangeet: createSangeetDecorations,
+  wedding: createWeddingDecorations
+};
+
+function createEventSchedule(schedule) {
+  if (!schedule) return "";
+
+  const rows = schedule.map(([activity, time]) => `
+    <p>
+      <span>${activity}</span>
+      <b>${time}</b>
+    </p>
+  `).join("");
+
+  return `<div class="times">${rows}</div>`;
+}
+
+function createEventCard(event) {
+  const place = event.location ? PLACES[event.location] : null;
+  const locationText = event.locationLabel || (event.location === "res"
+    ? "At our residence"
+    : `At ${place?.title || ""}`);
+
+  // Same badge on every card: "3rd December 2026 | 10:00 AM" -> date on line 1, time on line 2
+  const [datePart, timePart] = (event.time || event.date || "").split(" | ");
+  const eventDate = datePart
+    ? `<div class="date-badge">
+         <span class="db-date">${datePart}</span>
+         ${timePart ? `<span class="db-time">${timePart}</span>` : ""}
+       </div>`
+    : "";
+
+  const locationLink = place
+    ? `
+      <a
+        class="where"
+        style="color:${event.whereColor || "inherit"}"
+        target="_blank"
+        rel="noreferrer"
+        href="${getMapsLink(place)}">
+        📍 ${locationText}
+      </a>
+    `
+    : "";
+
+  const imageFallback = `<div class="couple" style="font-size:80px;text-align:center">${event.emoji}</div>`;
+
+  return `
+    <article class="ev ${event.key}">
+      <img
+        class="bgimg"
+        src="images/${event.background}"
+        alt=""
+        onerror="this.remove()">
+
+      <div class="fx">${EVENT_DECORATIONS[event.key]()}</div>
+
+      <div
+        class="glass ${event.darkCard ? "dk" : ""}"
+        style="
+          --mt:${event.desktopTop}px;
+          --mlr:${event.desktopSide}px;
+          --mm:${event.mobileTop}px;
+          color:${event.color};
+        ">
+        <img
+          class="logo"
+          src="images/PSLogo.png"
+          alt="Monogram"
+          onerror="this.remove()">
+
+        <h3 style="opacity:.85">PLEASE JOIN US FOR ${event.timeOfDay}</h3>
+
+        <p
+          class="l"
+          style="color:${
+            event.key === "haldi" || event.key === "mehndi"
+              ? "#3b2a2acc"
+              : `${event.color}cc`
+          }">
+          ${event.description}
+        </p>
+
+        <hr>
+
+        <h2 style="color:${event.titleColor || event.color}">${event.name}</h2>
+
+        ${eventDate}
+        ${createEventSchedule(event.schedule)}
+        ${locationLink}
+      </div>
+
+      <img
+        class="couple"
+        src="images/${event.picture}"
+        alt="${event.name}"
+        onerror="this.outerHTML='${imageFallback}'">
+    </article>
+  `;
+}
+
+function renderEvents() {
+  getElement("cards").innerHTML = EVENTS.map(createEventCard).join("");
+}
+
+
+/* =========================================================
+   6. VENUE DETAILS AND GOOGLE MAPS LINKS
+   ========================================================= */
+
+function createPlaceSection(place) {
+  return `
+    <div class="place">
+      <p class="lab">${place.label}</p>
+      <h3>${place.title}</h3>
+      <h4>${place.side}</h4>
+      <p class="adr"><b>📍 ${place.address}</b></p>
+
+      <a
+        class="btn"
+        target="_blank"
+        rel="noreferrer"
+        href="${getMapsLink(place)}">
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="#fff"
+          stroke-width="2"
+          stroke-linejoin="round">
+          <polygon points="3 11 22 2 13 21 11 13 3 11"></polygon>
+        </svg>
+        GET DIRECTIONS
+      </a>
+    </div>
+  `;
+}
+
+function renderPlaces() {
+  getElement("places").innerHTML = ["res", "venue"]
+    .map((key) => createPlaceSection(PLACES[key]))
+    .join("");
+}
+
+
+/* =========================================================
+   7. FAMILY NAMES AND THANK-YOU SECTION
+   Add or remove names in the THANKS object below.
+   ========================================================= */
+
+const THANKS = {
+  family: "Jain Family",
+
+  uncles: {
+    label: "RSVP",
+    names: ["Jai Pal Goel", "K.G. Goel", "Ashok Goel", "Pawan Goel", "Sanjay Goel", "Vinod Goel"]
+  },
+
+  hosts: {
+    label: "LOVINGLY INVITED BY",
+    names: ["Aayansh", "Aarush", "Aarav", "Shivansh", "Aryaveer", "Arjun"]
+  },
+
+  // Add a cousins section here if required:
+  // cousins: { label: "WITH LOVE FROM OUR COUSINS", names: ["Name 1", "Name 2"] },
+
+  firm: {
+    label: "WITH BEST COMPLIMENTS FROM",
+    name: ["Goel Family"]
+  }
+};
+
+function createNamesSection(section) {
+  if (!section?.names?.length) return "";
+
+  const names = section.names
+    .map((name) => `<span>${name}</span>`)
+    .join("");
+
+  return `
+    <div class="tg">
+      <p class="small">${section.label}</p>
+      <div class="names">${names}</div>
+    </div>
+  `;
+}
+
+function createBusinessSection(section) {
+  if (!section?.name?.length) return "";
+
+  const businesses = [].concat(section.name)
+    .map((name) => `<span class="firm">${name}</span>`)
+    .join("");
+
+  return `
+    <div class="tg">
+      <p class="small">${section.label}</p>
+      ${businesses}
+    </div>
+  `;
+}
+
+function renderThankYouNames() {
+  getElement("thanksList").innerHTML = [
+    createBusinessSection(THANKS.firm),
+    createNamesSection(THANKS.uncles),
+    createNamesSection(THANKS.hosts),
+    createNamesSection(THANKS.cousins)
+  ].join("");
+}
+
+
+/* =========================================================
+   8. RSVP CONTACT CARDS
+   Update names and phone numbers in the RSVP object.
+   ========================================================= */
+
+const RSVP = {
+  people: [
+    {
+      name: "Shyam Sunder Goel",
+      relation: "Bride's Father",
+      phone: "+91 9416286851"
+    },
+    {
+      name: "Naman Goel",
+      relation: "Bride's Brother",
+      phone: "+91 8950752691"
+    }
+  ]
+};
+
+function createRsvpCard(person) {
+  const phoneDigits = person.phone.replace(/\D/g, "");
+  const message = encodeURIComponent(
+    `Hello ${person.name}, Congratulations! 🙏`
+  );
+
+  return `
+    <div class="rc">
+      <span class="nm2">${person.name}</span>
+      <span class="rel">${person.relation}</span>
+      <span class="ph">${person.phone}</span>
+
+      <div class="acts">
+        <a class="rb" href="tel:+${phoneDigits}">📞 CALL</a>
+        <a
+          class="rb wa"
+          target="_blank"
+          rel="noreferrer"
+          href="https://wa.me/${phoneDigits}?text=${message}">
+          WHATSAPP
+        </a>
+      </div>
+    </div>
+  `;
+}
+
+function renderRsvpContacts() {
+  getElement("rsvpList").innerHTML = RSVP.people
+    .map(createRsvpCard)
+    .join("");
+}
+
+
+/* =========================================================
+   9. FALLING FLOWERS
+   ========================================================= */
+
+function createFallingFlowerContent(index, size) {
+  switch (index % 4) {
+    case 0:
+      return `
+        <img
+          src="images/falling-rose-petal.png"
+          alt=""
+          onerror="this.outerHTML='<span class=rp></span>'">
+      `;
+
+    case 1:
+      return `
+        <img
+          src="images/falling-daisy.png"
+          alt=""
+          onerror="this.outerHTML='<span style=font-size:${size * 0.8}px;line-height:1>🌼</span>'">
+      `;
+
+    case 2:
+      return `<span style="font-size:${size * 0.8}px;line-height:1">🌸</span>`;
+
+    default:
+      return `<span style="font-size:${size * 0.8}px;line-height:1">🍃</span>`;
+  }
+}
+
+function createFallingFlower(index) {
+  const size = randomBetween(30, 64);
+  const left = randomBetween(0, 100);
+  const duration = randomBetween(9, 18);
+  const delay = randomBetween(-14, 0);
+
+  return `
+    <div
+      class="f"
+      style="
+        left:${left}%;
+        width:${size}px;
+        height:${size}px;
+        animation-duration:${duration}s;
+        animation-delay:${delay}s;
+      ">
+      ${createFallingFlowerContent(index, size)}
+    </div>
+  `;
+}
+
+function startFlowerShower() {
+  getElement("shower").innerHTML = repeatHtml(60, createFallingFlower);
+}
+
+
+/* =========================================================
+   10. START THE WEBSITE
+   ========================================================= */
+
+function initializeWebsite() {
+  setupEnvelope();
+  renderEvents();
+  renderPlaces();
+  renderThankYouNames();
+  renderRsvpContacts();
+  startFlowerShower();
+}
+
+initializeWebsite();
+</script>
+</body>
+</html>
